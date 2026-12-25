@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10101b">
+<meta name="description" content="Love Connect – kostenlos Menschen kennenlernen.">
+<title>Love Connect</title>
+<style>
+:root{
+--bg:#10101b;
+--panel:#1a1a29;
+--pink:#ff4f91;
+--purple:#9b6bff;
+--text:#f7f4fb;
+--muted:#aaa6bb;
+--line:#343348;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -20%,#392044,transparent 55%),var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;color:inherit}
+.app{max-width:1000px;margin:auto;padding:0 15px 100px}
+header{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff15;
+}
+.brand{font-size:24px;font-weight:bold}
+.brand span{
+background:linear-gradient(90deg,var(--pink),var(--purple));
+background-clip:text;
+color:transparent;
+}
+.demo{
+font-size:10px;
+color:#ffd9e8;
+border:1px solid #ff4f9155;
+padding:7px;
+border-radius:20px;
+}
+.layout{display:grid;grid-template-columns:190px 1fr;gap:22px;padding-top:22px}
+aside{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:18px;
+padding:10px;
+height:max-content;
+}
+.navbtn{
+width:100%;
+padding:14px 10px;
+border-radius:12px;
+background:transparent;
+color:var(--muted);
+text-align:left;
+font-weight:bold;
+margin:3px 0;
+}
+.navbtn.active{background:#ff4f9120;color:white}
+.navbtn .ico{margin-right:10px}
+main{min-width:0}
+.welcome{margin:5px 0 20px}
+.welcome h1{font-size:30px;margin:0 0 8px}
+.welcome p,.muted{color:var(--muted)}
+.panel{
+background:linear-gradient(145deg,#222235,#191927);
+border:1px solid var(--line);
+border-radius:20px;
+padding:15px;
+}
+.discover{max-width:550px;margin:auto}
+.profile-card{
+overflow:hidden;
+border-radius:17px;
+background:#11111c;
+border:1px solid #ffffff16;
+}
+.photo{
+height:350px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(145deg,#59345e,#202e50);
+overflow:hidden;
+}
+.placeholder{font-size:110px}
+.profile-info{
+position:absolute;
+bottom:15px;
+left:18px;
+right:18px;
+}
+.profile-info h2{font-size:30px;margin:0}
+.profile-info p{margin:5px 0}
+.bio{padding:15px;color:#d1ccda}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.tag{
+font-size:12px;
+background:#ffffff12;
+border:1px solid #ffffff16;
+padding:7px 10px;
+border-radius:30px;
+}
+.actions{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:18px;
+}
+.action{
+width:58px;
+height:58px;
+border-radius:50%;
+font-size:25px;
+background:#29283b;
+border:1px solid #ffffff20;
+}
+.action.like{
+background:linear-gradient(135deg,var(--pink),#e83b78);
+width:68px;height:68px;
+font-size:30px;
+}
+.hint{text-align:center;color:var(--muted);font-size:12px}
+.section-title{font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.match-card{
+padding:14px;
+display:flex;
+align-items:center;
+gap:12px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+}
+.avatar{
+width:52px;height:52px;
+border-radius:50%;
+background:linear-gradient(135deg,#673c75,#e85a91);
+display:grid;place-items:center;
+font-size:25px;
+}
+.match-card small{display:block;color:var(--muted);margin-top:5px}
+.form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:bold}
+.field input,.field textarea{
+width:100%;
+background:#11111c;
+border:1px solid var(--line);
+color:white;
+border-radius:12px;
+padding:13px;
+outline:none;
+}
+.field textarea{min-height:90px}
+.primary{
+padding:13px;
+border-radius:12px;
+background:linear-gradient(100deg,var(--pink),var(--purple));
+font-weight:bold;
+}
+.secondary{
+padding:12px 15px;
+border-radius:12px;
+background:#ffffff12;
+border:1px solid var(--line);
+}
+.notice{
+padding:13px;
+border-radius:12px;
+background:#ffb84d12;
+border:1px solid #ffb84d45;
+color:#ffe2b3;
+font-size:13px;
+line-height:1.5;
+margin:14px 0;
+}
+.empty{text-align:center;padding:35px 10px;color:var(--muted)}
+.empty .big{font-size:42px}
+.hidden{display:none!important}
+.mobile-nav{display:none}
+footer{text-align:center;color:#777386;font-size:12px;margin:30px 0}
+@media(max-width:700px){
+.layout{display:block}
+aside{display:none}
+.welcome h1{font-size:27px}
+.photo{height: min(58vh,390px);min-height:280px}
+.mobile-nav{
+display:flex;
+position:fixed;
+bottom:0;left:0;right:0;
+z-index:10;
+background:#171725f5;
+border-top:1px solid var(--line);
+justify-content:space-around;
+padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+}
+.mobile-nav .navbtn{
+width:auto;
+display:grid;
+justify-items:center;
+gap:4px;
+padding:7px;
+font-size:10px;
+margin:0;
+}
+.mobile-nav .ico{font-size:19px;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand">♡ <span>Love Connect</span></div>
+<div class="demo">KOSTENLOS · TESTVERSION</div>
+</header>
+
+<div class="layout">
+<aside id="sideNav"></aside>
+
+<main>
+<section id="view-discover">
+<div class="welcome">
+<h1>Finde echte Verbindungen.</h1>
+<p>Entdecke Menschen und lerne sie kennen.</p>
+</div>
+
+<div class="panel discover">
+<div id="profileCard" class="profile-card"></div>
+<div class="actions">
+<button class="action" id="skipBtn">✕</button>
+<button class="action like" id="likeBtn">♥</button>
+</div>
+<p class="hint">Ein Like ist unverbindlich.</p>
+</div>
+</section>
+
+<section id="view-matches" class="hidden">
+<h2 class="section-title">Deine Matches 💜</h2>
+<p class="muted">Hier erscheinen deine Demo-Likes.</p>
+<div id="matchesList" class="grid"></div>
+</section>
+
+<section id="view-profile" class="hidden">
+<h2 class="section-title">Dein Profil</h2>
+<p class="muted">Erstelle dein persönliches Profil.</p>
+<div class="notice">
+Diese Version speichert deine Angaben nur lokal auf deinem Gerät.
+</div>
+<div class="panel">
+<form id="profileForm" class="form">
+<div class="field">
+<label for="name">Anzeigename</label>
+<input id="name" maxlength="30" placeholder="Dein Name" required>
+</div>
+<div class="field">
+<label for="age">Alter (18+)</label>
+<input id="age" type="number" min="18" max="99" required>
+</div>
+<div class="field">
+<label for="city">Wohnort</label>
+<input id="city" maxlength="50" placeholder="Deine Region">
+</div>
+<div class="field">
+<label for="about">Über mich</label>
+<textarea id="about" maxlength="300" placeholder="Erzähl etwas über dich..."></textarea>
+</div>
+<div class="field">
+<label for="interests">Interessen</label>
+<input id="interests" maxlength="120" placeholder="Musik, Natur, Reisen...">
+</div>
+<button class="primary" type="submit">Profil speichern</button>
+</form>
+</div>
+</section>
+
+<section id="view-settings" class="hidden">
+<h2 class="section-title">Einstellungen ⚙</h2>
+<div class="panel">
+<h3>Love Connect</h3>
+<p class="muted">Eine kostenlose Plattform für Begegnungen.</p>
+<div class="notice">
+Love Connect ist eine Testversion. Echte Nutzerkonten, Online-Chat, Altersprüfung und Schutzfunktionen müssen vor der öffentlichen Nutzung noch eingerichtet werden.
+</div>
+<h3>Sicherheit</h3>
+<p class="muted">Die spätere Plattform wird Melden, Blockieren und Datenschutzfunktionen enthalten.</p>
+<button class="secondary" id="resetBtn">Testdaten löschen</button>
+</div>
+</section>
+</main>
+</div>
+
+<nav class="mobile-nav" id="mobileNav"></nav>
+<footer>Love Connect · Kostenlos kennenlernen</footer>
+</div>
+
+<script>
+const profiles=[
+{id:1,name:"Mia",age:28,city:"München",emoji:"🌷",bio:"Ich mag gute Gespräche, kleine Abenteuer und gemütliche Cafés.",tags:["Natur","Musik","Reisen"]},
+{id:2,name:"Lena",age:31,city:"Augsburg",emoji:"🌻",bio:"Humor ist mir wichtig. Am Wochenende bin ich gern draußen.",tags:["Wandern","Kochen","Kino"]},
+{id:3,name:"Sophie",age:26,city:"Landsberg am Lech",emoji:"✨",bio:"Neugierig auf das Leben und offen für neue Begegnungen.",tags:["Kunst","Tiere","Konzerte"]},
+{id:4,name:"Anna",age:34,city:"Weilheim",emoji:"🌙",bio:"Ich schätze Ehrlichkeit, Ruhe und Menschen mit Herz.",tags:["Lesen","Natur","Yoga"]}
+];
+
+const KEY="loveConnectDemoV1";
+let data;
+try{
+data=JSON.parse(localStorage.getItem(KEY))||{liked:[],skipped:[],profile:null};
+}catch(e){
+data={liked:[],skipped:[],profile:null};
+}
+
+let current=null;
+const $=id=>document.getElementById(id);
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+const navItems=[
+["discover","♡","Entdecken"],
+["matches","💜","Matches"],
+["profile","☺","Profil"],
+["settings","⚙","Mehr"]
+];
+
+function makeNav(){
+["sideNav","mobileNav"].forEach(id=>{
+const el=$(id);
+el.innerHTML="";
+navItems.forEach(([key,ico,label])=>{
+const b=document.createElement("button");
+b.className="navbtn"+(key==="discover"?" active":"");
+b.innerHTML=`<span class="ico">${ico}</span><span>${label}</span>`;
+b.onclick=()=>show(key);
+b.dataset.view=key;
+el.appendChild(b);
+});
+});
+}
+
+function show(key){
+navItems.forEach(([k])=>{
+$("view-"+k).classList.toggle("hidden",k!==key);
+});
+document.querySelectorAll(".navbtn").forEach(b=>{
+b.classList.toggle("active",b.dataset.view===key);
+});
+if(key==="matches")renderMatches();
+if(key==="profile")fillProfile();
+}
+
+function renderCard(){
+const remaining=profiles.filter(p=>
+!data.liked.includes(p.id)&&!data.skipped.includes(p.id)
+);
+const card=$("profileCard");
+
+if(!remaining.length){
+current=null;
+card.innerHTML=`
+<div class="empty">
+<div class="big">💖</div>
+<strong>Das war's fürs Erste!</strong>
+<p>Du hast alle Demo-Profile entdeckt.</p>
+<button class="secondary" onclick="restartCards()">Noch einmal ansehen</button>
+</div>`;
+$("likeBtn").disabled=true;
+$("skipBtn").disabled=true;
+return;
+}
+
+$("likeBtn").disabled=false;
+$("skipBtn").disabled=false;
+const p=remaining[0];
+current=p.id;
+
+card.innerHTML=`
+<div class="photo">
+<div class="placeholder">${p.emoji}</div>
+<div class="profile-info">
+<h2>${p.name}, ${p.age}</h2>
+<p>⌖ ${p.city}</p>
+</div>
+</div>
+<div class="bio">
+${p.bio}
+<div class="tags">
+${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+</div>
+</div>`;
+}
+
+function like(){
+if(current===null)return;
+const p=profiles.find(x=>x.id===current);
+data.liked.push(current);
+save();
+alert("Dein Like für "+p.name+" wurde gespeichert. (Demo)");
+renderCard();
+}
+
+function skip(){
+if(current===null)return;
+data.skipped.push(current);
+save();
+renderCard();
+}
+
+function restartCards(){
+data.liked=[];
+data.skipped=[];
+save();
+renderCard();
+}
+
+function renderMatches(){
+const el=$("matchesList");
+if(!data.liked.length){
+el.innerHTML=`
+<div class="panel empty">
+<div class="big">💌</div>
+<strong>Noch keine Matches</strong>
+<p>Deine Demo-Likes erscheinen hier.</p>
+</div>`;
+return;
+}
+el.innerHTML=data.liked.map(id=>{
+const p=profiles.find(x=>x.id===id);
+return `
+<div class="match-card">
+<div class="avatar">${p.emoji}</div>
+<div>
+<strong>${p.name}, ${p.age}</strong>
+<small>${p.city} · Demo-Like</small>
+</div>
+</div>`;
+}).join("");
+}
+
+function fillProfile(){
+const p=data.profile||{};
+["name","age","city","about","interests"].forEach(k=>{
+$(k).value=p[k]||"";
+});
+}
+
+$("profileForm").addEventListener("submit",e=>{
+e.preventDefault();
+const p={};
+["name","age","city","about","interests"].forEach(k=>{
+p[k]=$(k).value.trim();
+});
+if(Number(p.age)<18){
+alert("Love Connect ist ausschließlich für Erwachsene ab 18 Jahren.");
+return;
+}
+data.profile=p;
+save();
+alert("Dein Profil wurde gespeichert.");
+});
+
+$("skipBtn").onclick=skip;
+$("likeBtn").onclick=like;
+
+$("resetBtn").onclick=()=>{
+if(confirm("Alle lokalen Testdaten löschen?")){
+localStorage.removeItem(KEY);
+data={liked:[],skipped:[],profile:null};
+renderCard();
+renderMatches();
+fillProfile();
+alert("Testdaten gelöscht.");
+}
+};
+
+makeNav();
+renderCard();
+</script>
+</body>
+</html>
